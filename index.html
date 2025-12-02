@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Desktop Control Panel</title>
+<style>
+  html,
+  body,
+  #root {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+  }
+
+  body {
+    background-color: #020617;
+    font-family: system-ui, sans-serif;
+    overflow-y: auto;   /* allow scrolling */
+    overflow-x: hidden; /* no horizontal scroll */
+  }
+
+  /* ✅ Hide scrollbars but keep scrolling */
+  * {
+    scrollbar-width: none; /* Firefox */
+  }
+
+  *::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: transparent;
+  }
+</style>
+</head>
+
+<body>
+  <div id="root"></div>
+
+  <!-- your import map stays the same -->
+  <script type="importmap">
+      {
+        "imports": {
+          "react": "https://esm.sh/react@18",
+          "react-dom/client": "https://esm.sh/react-dom@18/client",
+          "react/jsx-runtime": "https://esm.sh/react@18/jsx-runtime",
+          "react/jsx-dev-runtime": "https://esm.sh/react@18/jsx-dev-runtime"
+        }
+      }
+    </script>
+
+  <script type="module" src="./dist/renderer.js"></script>
+</body>
+
+</html>
